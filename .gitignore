@@ -1,0 +1,22 @@
+# Rust
+backend/target/
+**/target/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Local data & SQLite
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Environment & IDE
+.env
+.env.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

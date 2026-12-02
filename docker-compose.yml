@@ -1,0 +1,27 @@
+services:
+  wallbox-scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wallbox-scheduler
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - wallbox_data:/data
+    environment:
+      - TZ=Europe/Berlin
+      - PORT=8080
+      - DATA_DIR=/data
+      - STATIC_DIR=/app/static
+      # Optional: Festes Passwort per Umgebungsvariable erzwingen (überschreibt UI-Login-Einstellung)
+      # - WALLBOX_AUTH_PASSWORD=mein-sicheres-passwort
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  wallbox_data:
